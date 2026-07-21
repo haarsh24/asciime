@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@layer utilities {
+  /* CRT Scanline Overlay */
+  .scanline-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(255,255,255,0),
+      rgba(255,255,255,0) 50%,
+      rgba(0, 0, 0, 0.4) 50%,
+      rgba(0, 0, 0, 0.4)
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+
+  /* Cyberpunk CRT Vignette */
+  .crt-vignette {
+    background: radial-gradient(
+      circle at center,
+      transparent 55%,
+      rgba(0, 0, 0, 0.75) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Cyberpunk Cyan Pulse Glow */
+  .cyan-glow {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3), inset 0 0 15px rgba(0, 240, 255, 0.15);
+  }
+
+  .cyan-glow-lg {
+    box-shadow: 0 0 45px rgba(0, 240, 255, 0.4), 0 0 90px rgba(0, 240, 255, 0.2);
+  }
+
+  .cyan-border-glow {
+    border-color: rgba(0, 240, 255, 0.6);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+  }
+}
+
+/* Custom terminal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff;
+}
+
+body {
+  background-color: #050608;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+}
+

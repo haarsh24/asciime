@@ -1,0 +1,11 @@
+{
+  "name": "Ascii Me",
+  "description": "Cyberpunk Image, Video & Webcam to ASCII converter with subject face focus and one-tap export.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
