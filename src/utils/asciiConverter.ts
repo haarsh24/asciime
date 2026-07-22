@@ -1,26 +1,27 @@
 import { AsciiOptions, ColorStyle, RampPreset } from '../types';
 
-// High-definition character ramps optimized for maximum legibility and edge clarity
-const RAMP_HD = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+// Clean, high-legibility character ramps that avoid muddy letter blobs
+const RAMP_CYBER = ' .:+=*#@█';
 const RAMP_SIMPLE = ' .:-=+*#%@';
 const RAMP_BLOCKS = ' ░▒▓█';
-const RAMP_CYBER = ' .:+=*#@█';
+const RAMP_BINARY = ' 01';
+const RAMP_HD = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
 
 export const RAMP_MAP: Record<RampPreset, string> = {
+  cyber: RAMP_CYBER,
   simple: RAMP_SIMPLE,
   complex: RAMP_HD,
   blocks: RAMP_BLOCKS,
-  binary: ' 01',
-  cyber: RAMP_CYBER,
+  binary: RAMP_BINARY,
 };
 
 export const COLOR_HEX_MAP: Record<ColorStyle, string> = {
+  'mono-green': '#00ff66',
   'mono-cyan': '#00f0ff',
   'mono-magenta': '#ff2e88',
-  'full-color': 'full-color',
-  'mono-green': '#00ff66',
   'mono-amber': '#ffb000',
   'mono-white': '#ffffff',
+  'full-color': 'full-color',
 };
 
 export interface ConvertResult {
@@ -32,7 +33,7 @@ export interface ConvertResult {
 }
 
 /**
- * Main ASCII Conversion Engine for Ascii Me - High Definition Crisp Edition
+ * High Precision ASCII Engine for Ascii Me - Distortion-Free Edition
  */
 export function convertSourceToAscii(
   source: CanvasImageSource,
@@ -40,38 +41,41 @@ export function convertSourceToAscii(
   sourceHeight: number,
   outputCanvas: HTMLCanvasElement,
   offscreenCanvas: HTMLCanvasElement,
-  options: AsciiOptions
+  options: AsciiOptions,
+  isMirror: boolean = false
 ): ConvertResult {
   if (!sourceWidth || !sourceHeight) {
     return { text: '', cols: 0, rows: 0, renderWidth: 0, renderHeight: 0 };
   }
 
-  // 1. High Resolution Columns mapped from detail level (70 -> 180 cols, 100 -> 260 cols)
-  const detail = Math.max(30, Math.min(100, options.detailLevel || 85));
-  const targetCols = Math.round(90 + (detail / 100) * 170); // 140 to 260 columns for maximum clarity!
+  // 1. Precise Font & Grid Metrics (0.6 width-to-height ratio for perfect Courier/Consolas alignment)
+  const fontSize = 8; // Crisp 8px font
+  const cellWidth = 4.8; // Exact 0.6 ratio (8 * 0.6 = 4.8px) prevents overlapping & distortion
 
-  // Font size mapped for crisp rendering (6px to 10px)
-  const fontSize = Math.max(6, Math.round(12 - (detail / 100) * 6));
-  const cellWidthRatio = 0.52;
-  const cellWidth = Math.max(1, fontSize * cellWidthRatio);
+  const aspect = sourceWidth / sourceHeight; // e.g. 16:9 = 1.777
+  const charAspect = cellWidth / fontSize; // 0.6
 
-  const ramp = RAMP_MAP[options.rampPreset] || RAMP_HD;
+  // Determine columns based on high resolution target (160 to 220 cols)
+  const targetCols = 180;
+  const cols = targetCols;
+  const rows = Math.max(16, Math.round(cols / (aspect / charAspect)));
 
-  // 2. Offscreen sampling setup
+  // 2. Prepare Offscreen Sampling Buffer
   const offCtx = offscreenCanvas.getContext('2d', { willReadFrequently: true });
   if (!offCtx) return { text: '', cols: 0, rows: 0, renderWidth: 0, renderHeight: 0 };
 
   offscreenCanvas.width = sourceWidth;
   offscreenCanvas.height = sourceHeight;
+
+  offCtx.save();
+  if (isMirror) {
+    offCtx.translate(sourceWidth, 0);
+    offCtx.scale(-1, 1);
+  }
   offCtx.drawImage(source, 0, 0, sourceWidth, sourceHeight);
+  offCtx.restore();
 
-  // Aspect ratio calculations
-  const aspect = sourceWidth / sourceHeight;
-  const charAspect = cellWidth / fontSize;
-  const cols = targetCols;
-  const rows = Math.max(12, Math.round(cols / (aspect / charAspect)));
-
-  // Sample grid to secondary buffer
+  // Downsample to ASCII grid
   const gridCanvas = document.createElement('canvas');
   gridCanvas.width = cols;
   gridCanvas.height = rows;
@@ -85,7 +89,7 @@ export function convertSourceToAscii(
   const imgData = gridCtx.getImageData(0, 0, cols, rows);
   const pixels = imgData.data;
 
-  // 3. Contrast & Luminance Normalization for crisp edges
+  // 3. Contrast, Luminance Normalization & Inversion Handling
   let minLum = 255;
   let maxLum = 0;
 
@@ -99,8 +103,12 @@ export function convertSourceToAscii(
   }
 
   const lumRange = Math.max(30, maxLum - minLum);
+  const contrastFactor = options.contrast || 1.4;
 
-  // 4. Output Canvas Sizing & Crisp Text Rendering
+  const ramp = RAMP_MAP[options.rampPreset] || RAMP_CYBER;
+  const rampLen = ramp.length;
+
+  // 4. Output Canvas Setup
   const renderWidth = Math.round(cols * cellWidth);
   const renderHeight = Math.round(rows * fontSize);
 
@@ -110,18 +118,20 @@ export function convertSourceToAscii(
   const outCtx = outputCanvas.getContext('2d');
   if (!outCtx) return { text: '', cols: 0, rows: 0, renderWidth: 0, renderHeight: 0 };
 
-  // Pure black background for maximum contrast
+  // Pure pitch-black background
   outCtx.fillStyle = '#000000';
   outCtx.fillRect(0, 0, renderWidth, renderHeight);
 
-  outCtx.font = `700 ${fontSize}px SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace`;
+  // Exact Monospace font string matching cellWidth
+  outCtx.font = `700 ${fontSize}px "Courier New", Consolas, "Liberation Mono", Courier, monospace`;
   outCtx.textBaseline = 'top';
 
-  const rampLen = ramp.length;
   let textBuffer = '';
-
   const isFullColor = options.colorStyle === 'full-color';
-  const monoColorHex = COLOR_HEX_MAP[options.colorStyle] || '#00f0ff';
+  const monoColorHex = COLOR_HEX_MAP[options.colorStyle] || '#00ff66';
+
+  // Noise gate cutoff to keep background dark
+  const noiseGate = 0.18;
 
   for (let y = 0; y < rows; y++) {
     let rowText = '';
@@ -132,35 +142,43 @@ export function convertSourceToAscii(
       const b = pixels[idx + 2];
 
       const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-      // Auto-normalized linear luminance
-      let normLum = Math.max(0, Math.min(1, (lum - minLum) / lumRange));
+      let normLum = (lum - minLum) / lumRange;
 
-      // S-curve contrast enhancement to sharpen details & facial features
-      normLum = Math.pow(normLum, 0.85);
+      // Invert if requested (e.g., when room background is bright and face is dark)
+      if (options.invert) {
+        normLum = 1.0 - normLum;
+      }
+
+      // Apply contrast curve and noise gate
+      if (normLum < noiseGate) {
+        normLum = 0;
+      } else {
+        normLum = Math.pow((normLum - noiseGate) / (1 - noiseGate), 1.0 / contrastFactor);
+      }
+
+      normLum = Math.max(0, Math.min(1, normLum));
 
       const charIdx = Math.min(rampLen - 1, Math.floor(normLum * rampLen));
       const char = ramp[charIdx] || ' ';
       rowText += char;
 
-      const drawX = x * cellWidth;
-      const drawY = y * fontSize;
+      if (char !== ' ') {
+        const drawX = x * cellWidth;
+        const drawY = y * fontSize;
 
-      if (isFullColor) {
-        outCtx.fillStyle = `rgb(${r},${g},${b})`;
-      } else {
-        // High opacity for sharp readability
-        const alpha = Math.max(0.25, Math.min(1.0, normLum * 1.2));
-        outCtx.fillStyle = monoColorHex;
-        outCtx.globalAlpha = alpha;
+        if (isFullColor) {
+          outCtx.fillStyle = `rgb(${r},${g},${b})`;
+        } else {
+          outCtx.fillStyle = monoColorHex;
+        }
+
+        outCtx.fillText(char, drawX, drawY);
       }
-
-      outCtx.fillText(char, drawX, drawY);
-      outCtx.globalAlpha = 1.0;
     }
     textBuffer += rowText + '\n';
   }
 
-  // Subtle Scanlines
+  // CRT Scanlines
   if (options.scanlines) {
     outCtx.fillStyle = 'rgba(0, 0, 0, 0.12)';
     for (let y = 0; y < renderHeight; y += 3) {

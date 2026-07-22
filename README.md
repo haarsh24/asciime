@@ -7,66 +7,68 @@
   [ CYBERPUNK LIVE TERMINAL ASCII ENGINE ]
 ```
 
-# ⚡ ASCII ME // Real-Time Cyberpunk Live Terminal Engine
+# ASCII ME // Real-Time Cyberpunk Live Terminal Engine
 
-> *"Why look at boring high-definition pixels when you can look like an 80s rogue AI hacker straight out of Neo-Tokyo?"* 🤖🕶️
+> *"Why settle for boring 4K high-definition pixels when you can look like an 80s rogue mainframe hacker straight out of Neo-Tokyo?"*
 
-**ASCII ME** is a real-time, browser-native cyberpunk ASCII art engine that converts your live webcam feed into crisp, high-definition ASCII text graphics in real-time. Zero backend servers. Zero pixel leakage. Pure client-side HTML5 Canvas matrix magic.
+**ASCII ME** is an ultra-fast, client-side, browser-native cyberpunk ASCII art engine that transforms your live camera feed into crisp, high-definition monospaced text graphics in real-time. Zero backend latency. Zero server tracking. Pure HTML5 Canvas matrix magic.
 
 ---
 
-## 📸 PREVIEW & ATMOSPHERE
+## SYSTEM ARCHITECTURE & PREVIEW
 
 ```
 +-------------------------------------------------------------+
-|  ASCII ME  [LIVE]                [CAPTURE]  [RECORD] [SYS] |
+|  ASCII ME  [LIVE MATRIX]          [CAPTURE]  [RECORD] [SYS] |
 |                                                             |
 |   . ' ` ^ " , : ; I l ! i > < ~ + _ - ? ] [ } { 1 ) ( | \ / |
 |   t f j r x n u v c z X Y U J C L Q 0 O Z m w q p d b k h   |
 |   a o * # M W & 8 % B @ $ # @ █ ░ ▒ ▓ █ ░ ▒ ▓ █             |
 |                                                             |
-|   [ ELECTRIC CYAN ] | [ ULTRA CRISP HD ]    DEV :: kumarharsh.in |
+|   [ MATRIX GREEN [0x01] ] | [ ULTRA CRISP HD ]              |
+|                                         DEV :: kumarharsh.in|
 +-------------------------------------------------------------+
 ```
 
-![ASCII ME Cyberpunk Live Engine](https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop)
+![ASCII ME Cyberpunk Terminal Grid](https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop)
+
+![ASCII Matrix Code Visuals](https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop)
 
 ---
 
-## 🔥 FEATURES THAT WILL MELT YOUR RETINAS
+## CORE ENGINE FEATURES
 
-* **⚡ Zero-Latency Live Matrix Stream:** Converts 60 FPS webcam video directly into high-density ASCII glyphs using HTML5 Canvas 2D spatial sampling.
-* **📸 One-Tap HD Photo Capture:** Instantly export crisp PNG images of your ASCII avatar without losing resolution or glyph fidelity.
-* **🎥 Direct Screen Recording (WebM):** Record high-definition ASCII video loops directly inside your browser using native `MediaRecorder` API.
-* **🎨 Cyberpunk Palette Presets:**
-  * `ELECTRIC CYAN [0x01]` — The iconic high-contrast cyan glow.
-  * `CYBER PINK [0x02]` — Neon synthwave pink.
-  * `MATRIX GREEN [0x03]` — Traditional mainframe green matrix code.
-  * `AMBER CRT [0x04]` — Old-school terminal phosphor screen.
-  * `FULL RGB COLOR [0x05]` — True color multi-channel ASCII rendering.
-  * `MONOCHROME [0x06]` — Pure high-contrast stark monochrome.
-* **🔬 Adaptive S-Curve Luminance Normalization:** Sharpen facial features, eyes, and contrast edges automatically using non-linear pixel luminance curve mapping.
-* **📋 Pure Text Matrix Export:** Toggle into raw monospaced text view and copy the raw ASCII text string directly to your clipboard with one click.
-* **🛡️ 100% Client-Side Privacy:** Your camera feed never leaves your device. Everything runs inside your browser using optimized JS canvas pixel buffers.
+* **Zero-Latency Live Matrix Feed:** Converts 60 FPS video directly into high-density ASCII glyphs using HTML5 Canvas 2D spatial sampling.
+* **One-Tap HD Photo Snapshot:** Instantly export crisp PNG photos of your ASCII avatar without losing font sharpness or character alignment.
+* **Direct Screen Video Recording (WebM):** Capture live ASCII video clips with direct WebM media streaming right in your browser.
+* **Cyberpunk Palette Presets:**
+  * `MATRIX GREEN [0x01]` -- Default mainframe phosphor green code.
+  * `ELECTRIC CYAN [0x02]` -- High-contrast neon cyan glow.
+  * `CYBER PINK [0x03]` -- Synthwave magenta pink.
+  * `AMBER CRT [0x04]` -- Vintage retro amber terminal glow.
+  * `FULL RGB COLOR [0x05]` -- Multi-channel full color text rendering.
+  * `MONOCHROME [0x06]` -- High-contrast stark monochrome white.
+* **Adaptive S-Curve Contrast Engine:** Automatically sharpens facial silhouettes, eyes, and object contours against a pitch-black background.
+* **Raw Text Clipboard Export:** Toggle into raw text mode to view or copy live ASCII text strings directly into your code editor or notes.
+* **100% Mobile & Touch Friendly:** Responsive overlay controls designed to fit mobile phones, tablets, and desktop displays flawlessly.
+* **100% Client-Side Security:** Your camera stream never leaves your local hardware. Everything is computed on your GPU/CPU canvas context.
 
 ---
 
-## 🛠️ TECH STACK
+## TECH STACK & ENGINE PIPELINE
 
-* **Framework:** React 18 + TypeScript
+* **Frontend Framework:** React 18 + TypeScript
 * **Build System:** Vite
-* **Styling:** Tailwind CSS + Custom Scanline CRT Shader Overlays
+* **Styling:** Tailwind CSS + CRT Scanline Shader Effects
 * **Icons:** Lucide React
-* **Video/Audio Pipeline:** WebRTC `getUserMedia` + HTMLCanvasElement + `MediaRecorder` API
+* **Media Engine:** WebRTC `getUserMedia` + HTMLCanvasElement 2D Context + `MediaRecorder` API
 
 ---
 
-## 🚀 QUICK START & INSTALLATION
-
-Follow these steps to spin up **ASCII ME** on your local cyber deck:
+## STEP-BY-STEP INSTALLATION & RUN GUIDE
 
 ### Prerequisites
-Make sure you have Node.js (v18 or higher) and npm installed on your system.
+Make sure you have Node.js (v18 or higher) and npm installed on your dev terminal.
 
 ### Step 1: Clone the Repository
 ```bash
@@ -79,24 +81,24 @@ cd ascii-me
 npm install
 ```
 
-### Step 3: Launch the Cyber Development Deck
+### Step 3: Launch Local Cyber Deck
 ```bash
 npm run dev
 ```
 
-Open your browser and navigate to `http://localhost:3000`. Grant camera permissions when prompted, and boom — welcome to the matrix! 🕶️
+Navigate to `http://localhost:3000` in your web browser. Grant camera access when prompted by the security overlay.
 
 ---
 
-## ⚙️ PRODUCTION BUILD
+## PRODUCTION DEPLOYMENT
 
-To compile ASCII ME for production deployment:
+To compile ASCII ME for production:
 
 ```bash
 npm run build
 ```
 
-To preview the production build locally:
+To run the production bundle locally:
 
 ```bash
 npm run start
@@ -104,24 +106,24 @@ npm run start
 
 ---
 
-## 🕹️ HOW TO USE
+## HOW TO OPERATE ASCII ME
 
-1. **Allow Camera Access:** Click **ALLOW CAMERA** when prompted by your browser.
-2. **Switch Color Themes:** Use the bottom-left dropdown to toggle between `ELECTRIC CYAN`, `CYBER PINK`, `MATRIX GREEN`, `AMBER CRT`, `FULL RGB`, and `MONOCHROME`.
-3. **Adjust Density / Resolution:** Use the bottom-right dropdown to toggle between `ULTRA CRISP HD`, `HIGH DETAIL`, and `RETRO MATRIX`.
-4. **Capture Photo:** Click the top-right **CAPTURE** button to download a PNG image of your current ASCII frame.
-5. **Record Video:** Click **RECORD** to start recording an ASCII video loop. Click again to stop and download the WebM video.
-6. **Copy ASCII Text:** Click the document icon in the top toolbar to copy raw ASCII text straight to your clipboard!
-
----
-
-## 👨‍💻 DEVELOPER & CREDITS
-
-Crafted with ⚡ and neon in the cyber void by **Kumar Harsh**.
-
-🌐 Website: [kumarharsh.in](https://kumarharsh.in)  
-📂 Repository: ASCII ME
+1. **Initialize Camera:** Click **ALLOW CAMERA** when the security overlay appears.
+2. **Select Color Scheme:** Pick your preferred palette using the bottom-left dropdown (`MATRIX GREEN`, `ELECTRIC CYAN`, `CYBER PINK`, etc.).
+3. **Adjust Resolution:** Toggle character density between `ULTRA CRISP HD`, `HIGH DETAIL`, and `RETRO MATRIX`.
+4. **Take Photo:** Click **CAPTURE** in the top action bar to download a high-definition PNG snapshot.
+5. **Record Video:** Click **RECORD** to start recording an ASCII video loop. Click again to save the `.webm` file.
+6. **Copy ASCII Text:** Click the document icon in the top toolbar to copy raw ASCII text to your clipboard.
 
 ---
 
-*ASCII ME — Welcome to the Matrix.*
+## DEVELOPER & FOOTER CREDITS
+
+Engineered with precision by **Kumar Harsh**.
+
+* **Portfolio:** [kumarharsh.in](https://kumarharsh.in)
+* **Application:** ASCII ME Live Terminal Engine
+
+---
+
+*ASCII ME // System Online.*

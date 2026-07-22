@@ -1,7 +1,6 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { AsciiOptions, InputMode } from '../types';
 import { convertSourceToAscii, ConvertResult } from '../utils/asciiConverter';
-import { copyToClipboard } from '../utils/recorder';
 
 interface AsciiCanvasProps {
   inputMode: InputMode;
@@ -9,19 +8,17 @@ interface AsciiCanvasProps {
   isWebcamMirror: boolean;
   options: AsciiOptions;
   onCanvasReady: (canvas: HTMLCanvasElement) => void;
-  onTextUpdated: (text: string) => void;
+  onTextUpdated?: (text: string) => void;
   onAudioTrackReady?: (audioTrack: MediaStreamTrack | null) => void;
   viewMode?: 'canvas' | 'text';
 }
 
 export const AsciiCanvas: React.FC<AsciiCanvasProps> = ({
-  inputMode,
   webcamSource,
   isWebcamMirror,
   options,
   onCanvasReady,
   onTextUpdated,
-  onAudioTrackReady,
   viewMode = 'canvas',
 }) => {
   const outputCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -68,19 +65,22 @@ export const AsciiCanvas: React.FC<AsciiCanvasProps> = ({
 
     if (!source || !width || !height) return;
 
-    // Convert frame to ASCII
+    // Convert frame to ASCII with native canvas mirroring
     const result = convertSourceToAscii(
       source,
       width,
       height,
       outputCanvas,
       offscreenCanvas,
-      options
+      options,
+      isWebcamMirror
     );
 
     setAsciiResult(result);
-    onTextUpdated(result.text);
-  }, [webcamSource, options, onTextUpdated]);
+    if (onTextUpdated) {
+      onTextUpdated(result.text);
+    }
+  }, [webcamSource, isWebcamMirror, options, onTextUpdated]);
 
   // Animation Loop
   useEffect(() => {
@@ -103,12 +103,10 @@ export const AsciiCanvas: React.FC<AsciiCanvasProps> = ({
       {viewMode === 'canvas' ? (
         <canvas
           ref={outputCanvasRef}
-          className={`w-full h-full object-cover transition-transform duration-300 ${
-            isWebcamMirror ? '-scale-x-100' : ''
-          }`}
+          className="w-full h-full object-contain bg-black"
         />
       ) : (
-        <div className="w-full h-full overflow-auto bg-black p-6 font-mono text-[11px] leading-[1.1] text-[#00f0ff] whitespace-pre selection:bg-[#00f0ff] selection:text-black">
+        <div className="w-full h-full overflow-auto bg-black p-6 font-mono text-[11px] leading-[1.1] text-[#00ff66] whitespace-pre selection:bg-[#00ff66] selection:text-black">
           {asciiResult.text || '// INITIALIZING LIVE MATRIX...'}
         </div>
       )}
